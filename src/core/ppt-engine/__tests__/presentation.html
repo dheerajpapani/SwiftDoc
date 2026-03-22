@@ -1,0 +1,74 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <title>My AI Presentation</title>
+        <style>
+          body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow: hidden; }
+          .slide { animation: fadeIn 0.5s ease-in-out; }
+          .controls { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
+          button { background: #333; color: white; border: none; padding: 10px 20px; font-size: 1rem; cursor: pointer; border-radius: 4px; margin-left: 10px; }
+          button:hover { background: #555; }
+          @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        </style>
+      </head>
+      <body>
+        
+        <div class="slide" id="slide-0" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100vh; padding: 2rem; box-sizing: border-box;background-color: #f8f9fc; display: flex;">
+          <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #222;">AI Overview</h1>
+          <h2 style="font-size: 1.5rem; color: #666; font-weight: 300; margin-bottom: 2rem;">An introduction to Artificial Intelligence</h2>
+          <ul style="font-size: 1.5rem; color: #444; text-align: left; max-width: 800px; line-height: 1.6;"><li>What is AI?</li><li>Applications</li><li>Future scope</li></ul>
+        </div>
+      
+        <div class="slide" id="slide-1" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100vh; padding: 2rem; box-sizing: border-box;background-color: #f1f5f9; display: none;">
+          <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #222;">Deep Learning</h1>
+          
+          <ul style="font-size: 1.5rem; color: #444; text-align: left; max-width: 800px; line-height: 1.6;"><li>Neural Networks</li><li>Training Data</li><li>Backpropagation</li></ul>
+        </div>
+      
+        <div class="slide" id="slide-2" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100vh; padding: 2rem; box-sizing: border-box;background-color: #e2e8f0; display: none;">
+          <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #222;">Conclusion</h1>
+          
+          <ul style="font-size: 1.5rem; color: #444; text-align: left; max-width: 800px; line-height: 1.6;"><li>AI is the future</li><li>Ethics matter</li><li>Keep learning</li></ul>
+        </div>
+      
+        
+        <div class="controls">
+          <button onclick="prevSlide()">Prevous</button>
+          <button onclick="nextSlide()">Next</button>
+        </div>
+
+        <script>
+          let currentSlide = 0;
+          const totalSlides = 3;
+          
+          function showSlide(index) {
+            document.querySelectorAll('.slide').forEach((el, i) => {
+              el.style.display = (i === index) ? 'flex' : 'none';
+            });
+          }
+
+          function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+              currentSlide++;
+              showSlide(currentSlide);
+            }
+          }
+
+          function prevSlide() {
+            if (currentSlide > 0) {
+              currentSlide--;
+              showSlide(currentSlide);
+            }
+          }
+
+          // Keyboard support
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+          });
+        </script>
+      </body>
+      </html>
+    

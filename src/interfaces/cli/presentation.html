@@ -1,0 +1,62 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <title>SwiftDoc Pitch Deck</title>
+        <style>
+          body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow: hidden; }
+          .slide { animation: fadeIn 0.5s ease-in-out; }
+          .controls { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
+          button { background: #333; color: white; border: none; padding: 10px 20px; font-size: 1rem; cursor: pointer; border-radius: 4px; margin-left: 10px; }
+          button:hover { background: #555; }
+          @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        </style>
+      </head>
+      <body>
+        
+        <div class="slide" id="slide-0" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100vh; padding: 2rem; box-sizing: border-box;background-color: #ffffff; display: flex;">
+          <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #222;">Welcome to SwiftDoc</h1>
+          
+          <ul style="font-size: 1.5rem; color: #444; text-align: left; max-width: 800px; line-height: 1.6;"><li>Markdown First</li><li>Code-Driven Presentations</li><li>Serverless Exports</li></ul>
+        </div>
+      
+        
+        <div class="controls">
+          <button onclick="prevSlide()">Prevous</button>
+          <button onclick="nextSlide()">Next</button>
+        </div>
+
+        <script>
+          let currentSlide = 0;
+          const totalSlides = 1;
+          
+          function showSlide(index) {
+            document.querySelectorAll('.slide').forEach((el, i) => {
+              el.style.display = (i === index) ? 'flex' : 'none';
+            });
+          }
+
+          function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+              currentSlide++;
+              showSlide(currentSlide);
+            }
+          }
+
+          function prevSlide() {
+            if (currentSlide > 0) {
+              currentSlide--;
+              showSlide(currentSlide);
+            }
+          }
+
+          // Keyboard support
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+          });
+        </script>
+      </body>
+      </html>
+    

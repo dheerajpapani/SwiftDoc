@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Hide Next.js Dev Indicator / Turbopack Overlay */
+[data-nextjs-toast],
+nextjs-portal,
+#nextjs-dev-overlay {
+    display: none !important;
+}
